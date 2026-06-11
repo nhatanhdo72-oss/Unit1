@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Ngữ pháp Unit 1 - 60 Câu Hỏi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: #f0f4f8; color: #333; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { color: #1a365d; text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        h2 { color: #2b6cb0; margin-top: 30px; }
+        .theory { background: #ebf8ff; padding: 20px; border-left: 5px solid #3182ce; margin-bottom: 30px; border-radius: 4px; }
+        .theory ul { padding-left: 20px; margin-bottom: 0; }
+        .question-card { background: #fff; border: 1px solid #e2e8f0; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; transition: all 0.3s ease; }
+        .question-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-weight: 600; font-size: 1.1em; margin-bottom: 10px; color: #2d3748; }
+        .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .option-label { cursor: pointer; padding: 8px 12px; background: #f7fafc; border: 1px solid #edf2f7; border-radius: 6px; display: flex; align-items: center; }
+        .option-label:hover { background: #e2e8f0; }
+        input[type="radio"] { margin-right: 10px; transform: scale(1.2); }
+        .feedback { font-weight: bold; padding: 10px; margin-top: 10px; border-radius: 6px; display: none; }
+        .correct { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+        .incorrect { background-color: #fed7d7; color: #742a2a; border: 1px solid #feb2b2; }
+        .btn-check { display: block; width: 100%; padding: 15px; font-size: 1.2em; background-color: #3182ce; color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 30px; font-weight: bold; transition: background 0.3s; }
+        .btn-check:hover { background-color: #2b6cb0; }
+        #score-display { text-align: center; font-size: 1.5em; font-weight: bold; margin-top: 20px; color: #c53030; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ôn tập Ngữ pháp Tiếng Anh - Unit 1 (Hoàn Chỉnh)</h1>
+        
+        <div class="theory">
+            <h2>Lý Thuyết Trọng Tâm</h2>
+            <h3>1. Quá khứ đơn & Quá khứ tiếp diễn</h3>
+            <ul>
+                <li><strong>Hành động cắt ngang:</strong> Quá khứ tiếp diễn (đang xảy ra) + Quá khứ đơn (cắt ngang). <em>(Ví dụ: I was sleeping when the phone rang.)</em></li>
+                <li><strong>Than phiền trong quá khứ:</strong> S + was/were + always/constantly + V-ing.</li>
+            </ul>
+            <h3>2. Mạo từ (Articles)</h3>
+            <ul>
+                <li><strong>The:</strong> Nhạc cụ, đại dương/sông/dãy núi, quốc gia chứa Kingdom/States, nhóm người (the rich), vật độc nhất.</li>
+                <li><strong>A/An:</strong> Danh từ đếm được số ít, nghề nghiệp, quốc tịch, bệnh (a headache/a cold). "An" đứng trước nguyên âm.</li>
+                <li><strong>Rỗng (Ø):</strong> Thể thao, phương tiện đi lại, đường phố, hồ/núi đơn, môn học, ngôn ngữ.</li>
+            </ul>
+        </div>
+
+        <h2>Bài Tập Vận Dụng (60 Câu)</h2>
+        <div id="quiz-container"></div>
+
+        <button class="btn-check" onclick="checkAnswers()">Nộp bài & Chấm điểm</button>
+        <div id="score-display"></div>
+    </div>
+
+    <script>
+        const questions = [{"q": "1. A storm (hit) _____ the island while I (enjoy) _____ my holiday there last year.", "options": ["hit / enjoyed", "was hitting / enjoyed", "hit / was enjoying", "was hitting / was enjoying"], "ans": 2}, {"q": "2. I (walk) _____ down the street when it suddenly (start) _____ to rain.", "options": ["walked / started", "was walking / started", "was walking / was starting", "walked / was starting"], "ans": 1}, {"q": "3. While we (have) _____ dinner, the lights (go) _____ out.", "options": ["had / went", "were having / went", "were having / were going", "had / were going"], "ans": 1}, {"q": "4. What (you / do) _____ at 8 PM yesterday?", "options": ["did you do", "were you doing", "do you do", "are you doing"], "ans": 1}, {"q": "5. She (break) _____ her leg while she (ski) _____ in the Alps.", "options": ["broke / skied", "was breaking / was skiing", "broke / was skiing", "was breaking / skied"], "ans": 2}, {"q": "6. I (read) _____ a book when my brother (play) _____ the guitar.", "options": ["read / played", "was reading / was playing", "was reading / played", "read / was playing"], "ans": 1}, {"q": "7. He (not / pay) _____ attention when the teacher (ask) _____ him a question.", "options": ["didn't pay / asked", "wasn't paying / asked", "wasn't paying / was asking", "didn't pay / was asking"], "ans": 1}, {"q": "8. When I (arrive) _____ at the party, everyone (dance) _____.", "options": ["arrived / danced", "was arriving / danced", "arrived / was dancing", "was arriving / was dancing"], "ans": 2}, {"q": "9. We (wait) _____ for the bus when we (see) _____ a terrible accident.", "options": ["waited / saw", "were waiting / saw", "waited / were seeing", "were waiting / were seeing"], "ans": 1}, {"q": "10. The phone (ring) _____ while I (take) _____ a shower.", "options": ["rang / took", "was ringing / took", "rang / was taking", "was ringing / was taking"], "ans": 2}, {"q": "11. My neighbor (always / complain) _____ about the noise. It was so annoying!", "options": ["always complained", "was always complaining", "has always complained", "always complains"], "ans": 1}, {"q": "12. They (always / argue) _____ when they were kids.", "options": ["always argued", "were always arguing", "have always argued", "are always arguing"], "ans": 1}, {"q": "13. He (constantly / leave) _____ his dirty socks on the floor.", "options": ["constantly left", "was constantly leaving", "has constantly left", "is constantly leaving"], "ans": 1}, {"q": "14. I (lose) _____ my keys while I (jog) _____ in the park.", "options": ["lost / jogged", "was losing / jogged", "lost / was jogging", "was losing / was jogging"], "ans": 2}, {"q": "15. She (cook) _____ dinner when she (burn) _____ her hand.", "options": ["cooked / burned", "was cooking / burned", "was cooking / was burning", "cooked / was burning"], "ans": 1}, {"q": "16. While I (clean) _____ the house, my husband (wash) _____ the car.", "options": ["cleaned / washed", "was cleaning / was washing", "cleaned / was washing", "was cleaning / washed"], "ans": 1}, {"q": "17. At 10 AM yesterday, I (sit) _____ in a meeting.", "options": ["sat", "was sitting", "sit", "am sitting"], "ans": 1}, {"q": "18. We (drive) _____ home when the car (break) _____ down.", "options": ["drove / broke", "were driving / broke", "were driving / was breaking", "drove / was breaking"], "ans": 1}, {"q": "19. The children (play) _____ outside while their parents (work) _____ in the garden.", "options": ["played / worked", "were playing / were working", "played / were working", "were playing / worked"], "ans": 1}, {"q": "20. She (constantly / interrupt) _____ me while I was speaking.", "options": ["constantly interrupted", "was constantly interrupting", "is constantly interrupting", "has constantly interrupted"], "ans": 1}, {"q": "21. She plays _____ piano beautifully.", "options": ["a", "an", "the", "Ø (không dùng)"], "ans": 2}, {"q": "22. We traveled to _____ Netherlands last summer.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "23. They are planning to climb _____ Mt Everest.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "24. _____ Pacific Ocean is the largest ocean on Earth.", "options": ["A", "An", "The", "Ø"], "ans": 2}, {"q": "25. My brother is studying _____ history at university.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "26. We visited _____ Louvre Museum when we were in Paris.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "27. _____ rich should help _____ poor.", "options": ["A / a", "The / the", "Ø / Ø", "The / Ø"], "ans": 1}, {"q": "28. Have you ever been to _____ Middle East?", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "29. He travels to work by _____ underground.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "30. The Earth revolves around _____ sun.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "31. We live on _____ Baker Street.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "32. _____ Japanese are known for their strong work ethic.", "options": ["A", "An", "The", "Ø"], "ans": 2}, {"q": "33. Let's meet at _____ Grand Hotel tonight.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "34. My favorite sport to play is _____ tennis.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "35. I read an interesting article in _____ Washington Post.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "36. They took a boat trip on _____ Red River.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "37. He speaks fluent _____ Japanese.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "38. We went for a walk around _____ Sword Lake.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "39. The documentary is about animals in _____ Sahara.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "40. Can you find _____ information on _____ Internet?", "options": ["the / an", "Ø / the", "the / Ø", "a / the"], "ans": 1}, {"q": "41. My father is _____ engineer.", "options": ["a", "an", "the", "Ø"], "ans": 1}, {"q": "42. What _____ magnificent house!", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "43. We shouldn’t go out in such _____ bad storm.", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "44. He’s _____ friend of mine.", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "45. I can't go to school today. I've got _____ headache.", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "46. Brian is _____ Englishman.", "options": ["a", "an", "the", "Ø"], "ans": 1}, {"q": "47. It’s quite _____ small house.", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "48. She caught _____ flu and had to stay in bed.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "49. He is _____ honest man.", "options": ["a", "an", "the", "Ø"], "ans": 1}, {"q": "50. I need to buy _____ umbrella because it's raining.", "options": ["a", "an", "the", "Ø"], "ans": 1}, {"q": "51. They are building _____ new hospital in our town.", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "52. She has _____ cat and _____ dog. _____ cat is black.", "options": ["a/a/The", "a/a/A", "the/the/The", "an/a/The"], "ans": 0}, {"q": "53. He is reading _____ New Scientist magazine.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "54. I spent my childhood in _____ Africa.", "options": ["a", "an", "the", "Ø"], "ans": 3}, {"q": "55. We need _____ hour to finish this test.", "options": ["a", "an", "the", "Ø"], "ans": 1}, {"q": "56. I am reading _____ book you lent me yesterday.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "57. _____ apples are good for your health.", "options": ["A", "An", "The", "Ø"], "ans": 3}, {"q": "58. Pass me _____ salt, please.", "options": ["a", "an", "the", "Ø"], "ans": 2}, {"q": "59. She was wearing _____ beautiful dress at the party.", "options": ["a", "an", "the", "Ø"], "ans": 0}, {"q": "60. He goes to bed early because he has _____ cold.", "options": ["a", "an", "the", "Ø"], "ans": 0}];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        questions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `question-${index}`;
+
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.textContent = q.q;
+            card.appendChild(qText);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            q.options.forEach((opt, optIndex) => {
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${index}`;
+                radio.value = optIndex;
+
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(opt));
+                optionsDiv.appendChild(label);
+            });
+
+            card.appendChild(optionsDiv);
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.id = `feedback-${index}`;
+            card.appendChild(feedback);
+
+            quizContainer.appendChild(card);
+        });
+
+        function checkAnswers() {
+            let score = 0;
+            questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${index}`);
+                const card = document.getElementById(`question-${index}`);
+
+                if (selectedOption) {
+                    const selectedValue = parseInt(selectedOption.value);
+                    if (selectedValue === q.ans) {
+                        score++;
+                        feedbackDiv.innerHTML = '✔️ <strong>Chính xác!</strong>';
+                        feedbackDiv.className = 'feedback correct';
+                        card.style.borderColor = '#9ae6b4';
+                    } else {
+                        feedbackDiv.innerHTML = `❌ <strong>Sai.</strong> Đáp án đúng là: <u>${q.options[q.ans]}</u>`;
+                        feedbackDiv.className = 'feedback incorrect';
+                        card.style.borderColor = '#feb2b2';
+                    }
+                    feedbackDiv.style.display = 'block';
+                } else {
+                    feedbackDiv.innerHTML = `⚠️ <strong>Bạn chưa chọn.</strong> Đáp án đúng là: <u>${q.options[q.ans]}</u>`;
+                    feedbackDiv.className = 'feedback incorrect';
+                    feedbackDiv.style.display = 'block';
+                    card.style.borderColor = '#cbd5e0';
+                }
+            });
+
+            const scoreDisplay = document.getElementById('score-display');
+            scoreDisplay.textContent = `Bạn đã làm đúng ${score} / 60 câu!`;
+            scoreDisplay.style.display = 'block';
+            
+            window.scrollTo({ top: scoreDisplay.offsetTop - 300, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
